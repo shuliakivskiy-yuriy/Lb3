@@ -1,0 +1,14 @@
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\bin\Debug\net8.0\Task2.exe
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\bin\Debug\net8.0\Task2.deps.json
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\bin\Debug\net8.0\Task2.runtimeconfig.json
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\bin\Debug\net8.0\Task2.dll
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\bin\Debug\net8.0\Task2.pdb
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\obj\Debug\net8.0\Task2.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\obj\Debug\net8.0\Task2.AssemblyInfoInputs.cache
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\obj\Debug\net8.0\Task2.AssemblyInfo.cs
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\obj\Debug\net8.0\Task2.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\obj\Debug\net8.0\Task2.dll
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\obj\Debug\net8.0\refint\Task2.dll
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\obj\Debug\net8.0\Task2.pdb
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\obj\Debug\net8.0\Task2.genruntimeconfig.cache
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task2\Task2\obj\Debug\net8.0\ref\Task2.dll

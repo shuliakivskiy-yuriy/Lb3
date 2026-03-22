@@ -1,0 +1,14 @@
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\bin\Debug\net8.0\Task6.exe
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\bin\Debug\net8.0\Task6.deps.json
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\bin\Debug\net8.0\Task6.runtimeconfig.json
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\bin\Debug\net8.0\Task6.dll
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\bin\Debug\net8.0\Task6.pdb
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\obj\Debug\net8.0\Task6.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\obj\Debug\net8.0\Task6.AssemblyInfoInputs.cache
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\obj\Debug\net8.0\Task6.AssemblyInfo.cs
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\obj\Debug\net8.0\Task6.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\obj\Debug\net8.0\Task6.dll
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\obj\Debug\net8.0\refint\Task6.dll
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\obj\Debug\net8.0\Task6.pdb
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\obj\Debug\net8.0\Task6.genruntimeconfig.cache
+C:\Users\Admin\Desktop\Роботи\ДУЖП\2 курс 2 семестр\Конструювання програмного забезпечення\ЛР3\Task6\Task6\obj\Debug\net8.0\ref\Task6.dll
