@@ -7,6 +7,8 @@ namespace DesignPatterns.CompositeTask
     public enum DisplayType { Block, Inline }
     public enum ClosingType { Normal, SelfClosing }
 
+    public delegate void LightEventHandler(LightNode sender, string eventType);
+
     public abstract class LightNode
     {
         public abstract string OuterHTML { get; }
@@ -26,79 +28,70 @@ namespace DesignPatterns.CompositeTask
         public override string InnerHTML => _text;
     }
 
-    public class LightElementNode : LightNode
+    public interface IImageLoadStrategy
     {
-        public string TagName { get; set; }
-        public DisplayType DisplayType { get; set; }
-        public ClosingType ClosingType { get; set; }
-        public List<string> CssClasses { get; set; } = new List<string>();
+        void Load(string href);
+    }
 
-        private List<LightNode> _children = new List<LightNode>();
-
-        public LightElementNode(string tagName, DisplayType displayType, ClosingType closingType)
+    public class NetworkLoadStrategy : IImageLoadStrategy
+    {
+        public void Load(string href)
         {
-            TagName = tagName;
-            DisplayType = displayType;
-            ClosingType = closingType;
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine($"[Network Strategy] Підключення до сервера... Завантаження зображення з мережі: {href}");
+            Console.ResetColor();
         }
+    }
 
-        public void Add(LightNode node)
+    public class FileSystemLoadStrategy : IImageLoadStrategy
+    {
+        public void Load(string href)
         {
-            _children.Add(node);
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"[File System Strategy] Звернення до диска... Читання локального файлу: {href}");
+            Console.ResetColor();
         }
+    }
 
-        public void AddClass(string cssClass)
+    public class LightImageNode : LightNode
+    {
+        private string _href;
+        private IImageLoadStrategy _loadStrategy;
+
+        public string Href
         {
-            CssClasses.Add(cssClass);
-        }
-
-        public int ChildrenCount => _children.Count;
-
-        public override string InnerHTML
-        {
-            get
+            get => _href;
+            set
             {
-                StringBuilder sb = new StringBuilder();
-                foreach (var child in _children)
-                {
-                    sb.Append(child.OuterHTML);
-                }
-                return sb.ToString();
+                _href = value;
+                UpdateStrategy();
             }
         }
 
-        public override string OuterHTML
+        public LightImageNode(string href)
         {
-            get
+            Href = href;
+        }
+
+        private void UpdateStrategy()
+        {
+            if (_href.StartsWith("http://") || _href.StartsWith("https://"))
             {
-                StringBuilder sb = new StringBuilder();
-
-                sb.Append($"<{TagName}");
-
-                if (CssClasses.Count > 0)
-                {
-                    sb.Append($" class=\"{string.Join(" ", CssClasses)}\"");
-                }
-
-                if (ClosingType == ClosingType.SelfClosing)
-                {
-                    sb.Append(" />");
-                }
-                else
-                {
-                    sb.Append(">");
-                    sb.Append(InnerHTML);
-                    sb.Append($"</{TagName}>");
-                }
-
-                if (DisplayType == DisplayType.Block)
-                {
-                    sb.AppendLine();
-                }
-
-                return sb.ToString();
+                _loadStrategy = new NetworkLoadStrategy();
+            }
+            else
+            {
+                _loadStrategy = new FileSystemLoadStrategy();
             }
         }
+
+        public void LoadImage()
+        {
+            _loadStrategy.Load(_href);
+        }
+
+        public override string InnerHTML => "";
+        public override string OuterHTML => $"<img src=\"{_href}\" />";
     }
 
     class Program
@@ -106,36 +99,24 @@ namespace DesignPatterns.CompositeTask
         static void Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
-            Console.WriteLine("Власна мова розмітки LightHTML (Патерн Компонувальник)\n");
+            Console.WriteLine("Демонстрація патерну Стратегія у LightHTML:\n");
 
-            var ul = new LightElementNode("ul", DisplayType.Block, ClosingType.Normal);
-            ul.AddClass("my-list");
-            ul.AddClass("styled");
+            var webImage = new LightImageNode("https://example.com/images/logo.png");
+            Console.WriteLine($"Створено елемент: {webImage.OuterHTML}");
+            webImage.LoadImage();
 
-            for (int i = 1; i <= 3; i++)
-            {
-                var li = new LightElementNode("li", DisplayType.Block, ClosingType.Normal);
-                li.AddClass("list-item");
+            Console.WriteLine();
 
-                var text = new LightTextNode($"Елемент списку {i}");
-                li.Add(text);
+            var localImage = new LightImageNode("C:\\Images\\photo.jpg");
+            Console.WriteLine($"Створено елемент: {localImage.OuterHTML}");
+            localImage.LoadImage();
 
-                ul.Add(li);
-            }
+            Console.WriteLine();
 
-            var liImg = new LightElementNode("li", DisplayType.Block, ClosingType.Normal);
-            var img = new LightElementNode("img", DisplayType.Inline, ClosingType.SelfClosing);
-            img.AddClass("icon");
-            liImg.Add(img);
-            ul.Add(liImg);
-
-            Console.WriteLine("OuterHTML списку (весь елемент):");
-            Console.WriteLine(ul.OuterHTML);
-
-            Console.WriteLine("InnerHTML списку (лише вміст всередині <ul>):");
-            Console.WriteLine(ul.InnerHTML);
-
-            Console.WriteLine($"\nКількість дочірніх елементів у списку: {ul.ChildrenCount}");
+            Console.WriteLine("Змінюємо джерело локального зображення на веб-посилання...");
+            localImage.Href = "http://mysite.com/avatar.png";
+            Console.WriteLine($"Оновлений елемент: {localImage.OuterHTML}");
+            localImage.LoadImage();
 
             Console.ReadLine();
         }
