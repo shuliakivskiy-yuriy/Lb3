@@ -28,105 +28,70 @@ namespace DesignPatterns.CompositeTask
         public override string InnerHTML => _text;
     }
 
-    public class LightElementNode : LightNode
+    public interface IImageLoadStrategy
     {
-        public string TagName { get; set; }
-        public DisplayType DisplayType { get; set; }
-        public ClosingType ClosingType { get; set; }
-        public List<string> CssClasses { get; set; } = new List<string>();
+        void Load(string href);
+    }
 
-        private List<LightNode> _children = new List<LightNode>();
-
-        private Dictionary<string, List<LightEventHandler>> _eventListeners = new Dictionary<string, List<LightEventHandler>>();
-
-        public LightElementNode(string tagName, DisplayType displayType, ClosingType closingType)
+    public class NetworkLoadStrategy : IImageLoadStrategy
+    {
+        public void Load(string href)
         {
-            TagName = tagName;
-            DisplayType = displayType;
-            ClosingType = closingType;
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine($"[Network Strategy] Підключення до сервера... Завантаження зображення з мережі: {href}");
+            Console.ResetColor();
         }
+    }
 
-        public void Add(LightNode node)
+    public class FileSystemLoadStrategy : IImageLoadStrategy
+    {
+        public void Load(string href)
         {
-            _children.Add(node);
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"[File System Strategy] Звернення до диска... Читання локального файлу: {href}");
+            Console.ResetColor();
         }
+    }
 
-        public void AddClass(string cssClass)
+    public class LightImageNode : LightNode
+    {
+        private string _href;
+        private IImageLoadStrategy _loadStrategy;
+
+        public string Href
         {
-            CssClasses.Add(cssClass);
-        }
-
-        public int ChildrenCount => _children.Count;
-
-        public void AddEventListener(string eventType, LightEventHandler listener)
-        {
-            if (!_eventListeners.ContainsKey(eventType))
+            get => _href;
+            set
             {
-                _eventListeners[eventType] = new List<LightEventHandler>();
-            }
-            _eventListeners[eventType].Add(listener);
-        }
-
-        public void TriggerEvent(string eventType)
-        {
-            if (_eventListeners.ContainsKey(eventType))
-            {
-                Console.ForegroundColor = ConsoleColor.Cyan;
-                Console.WriteLine($"[Система] Виникла подія '{eventType}' на елементі <{TagName}>. Сповіщення підписників...");
-                Console.ResetColor();
-
-                foreach (var listener in _eventListeners[eventType])
-                {
-                    listener.Invoke(this, eventType);
-                }
+                _href = value;
+                UpdateStrategy();
             }
         }
 
-        public override string InnerHTML
+        public LightImageNode(string href)
         {
-            get
+            Href = href;
+        }
+
+        private void UpdateStrategy()
+        {
+            if (_href.StartsWith("http://") || _href.StartsWith("https://"))
             {
-                StringBuilder sb = new StringBuilder();
-                foreach (var child in _children)
-                {
-                    sb.Append(child.OuterHTML);
-                }
-                return sb.ToString();
+                _loadStrategy = new NetworkLoadStrategy();
+            }
+            else
+            {
+                _loadStrategy = new FileSystemLoadStrategy();
             }
         }
 
-        public override string OuterHTML
+        public void LoadImage()
         {
-            get
-            {
-                StringBuilder sb = new StringBuilder();
-
-                sb.Append($"<{TagName}");
-
-                if (CssClasses.Count > 0)
-                {
-                    sb.Append($" class=\"{string.Join(" ", CssClasses)}\"");
-                }
-
-                if (ClosingType == ClosingType.SelfClosing)
-                {
-                    sb.Append(" />");
-                }
-                else
-                {
-                    sb.Append(">");
-                    sb.Append(InnerHTML);
-                    sb.Append($"</{TagName}>");
-                }
-
-                if (DisplayType == DisplayType.Block)
-                {
-                    sb.AppendLine();
-                }
-
-                return sb.ToString();
-            }
+            _loadStrategy.Load(_href);
         }
+
+        public override string InnerHTML => "";
+        public override string OuterHTML => $"<img src=\"{_href}\" />";
     }
 
     class Program
@@ -134,50 +99,24 @@ namespace DesignPatterns.CompositeTask
         static void Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
-            Console.WriteLine("Демонстрація патерну Спостерігач у LightHTML:\n");
+            Console.WriteLine("Демонстрація патерну Стратегія у LightHTML:\n");
 
-            var button = new LightElementNode("button", DisplayType.Inline, ClosingType.Normal);
-            button.AddClass("btn-primary");
-            button.Add(new LightTextNode("Натисни мене"));
+            var webImage = new LightImageNode("https://example.com/images/logo.png");
+            Console.WriteLine($"Створено елемент: {webImage.OuterHTML}");
+            webImage.LoadImage();
 
-            var image = new LightElementNode("img", DisplayType.Inline, ClosingType.SelfClosing);
-            image.AddClass("profile-pic");
-
-            button.AddEventListener("click", (sender, ev) =>
-            {
-                Console.WriteLine(" -> Спостерігач 1 (Аналітика): Зафіксовано клік по кнопці.");
-            });
-
-            button.AddEventListener("click", (sender, ev) =>
-            {
-                Console.WriteLine(" -> Спостерігач 2 (UI): Анімація натискання кнопки відтворена.");
-            });
-
-            button.AddEventListener("mouseover", (sender, ev) =>
-            {
-                Console.WriteLine(" -> Спостерігач: Курсор миші наведено на кнопку. Показуємо тултип.");
-            });
-
-            image.AddEventListener("error", (sender, ev) =>
-            {
-                Console.WriteLine(" -> Спостерігач: Помилка завантаження картинки. Завантажуємо зображення-заглушку.");
-            });
-
-            Console.WriteLine("HTML кнопки:");
-            Console.WriteLine(button.OuterHTML);
-
-            Console.WriteLine("HTML картинки:");
-            Console.WriteLine(image.OuterHTML);
-
-            Console.WriteLine("\nСимуляція дій користувача:");
-
-            button.TriggerEvent("mouseover");
             Console.WriteLine();
 
-            button.TriggerEvent("click");
+            var localImage = new LightImageNode("C:\\Images\\photo.jpg");
+            Console.WriteLine($"Створено елемент: {localImage.OuterHTML}");
+            localImage.LoadImage();
+
             Console.WriteLine();
 
-            image.TriggerEvent("error");
+            Console.WriteLine("Змінюємо джерело локального зображення на веб-посилання...");
+            localImage.Href = "http://mysite.com/avatar.png";
+            Console.WriteLine($"Оновлений елемент: {localImage.OuterHTML}");
+            localImage.LoadImage();
 
             Console.ReadLine();
         }
