@@ -7,6 +7,8 @@ namespace DesignPatterns.CompositeTask
     public enum DisplayType { Block, Inline }
     public enum ClosingType { Normal, SelfClosing }
 
+    public delegate void LightEventHandler(LightNode sender, string eventType);
+
     public abstract class LightNode
     {
         public abstract string OuterHTML { get; }
@@ -35,6 +37,8 @@ namespace DesignPatterns.CompositeTask
 
         private List<LightNode> _children = new List<LightNode>();
 
+        private Dictionary<string, List<LightEventHandler>> _eventListeners = new Dictionary<string, List<LightEventHandler>>();
+
         public LightElementNode(string tagName, DisplayType displayType, ClosingType closingType)
         {
             TagName = tagName;
@@ -53,6 +57,30 @@ namespace DesignPatterns.CompositeTask
         }
 
         public int ChildrenCount => _children.Count;
+
+        public void AddEventListener(string eventType, LightEventHandler listener)
+        {
+            if (!_eventListeners.ContainsKey(eventType))
+            {
+                _eventListeners[eventType] = new List<LightEventHandler>();
+            }
+            _eventListeners[eventType].Add(listener);
+        }
+
+        public void TriggerEvent(string eventType)
+        {
+            if (_eventListeners.ContainsKey(eventType))
+            {
+                Console.ForegroundColor = ConsoleColor.Cyan;
+                Console.WriteLine($"[Система] Виникла подія '{eventType}' на елементі <{TagName}>. Сповіщення підписників...");
+                Console.ResetColor();
+
+                foreach (var listener in _eventListeners[eventType])
+                {
+                    listener.Invoke(this, eventType);
+                }
+            }
+        }
 
         public override string InnerHTML
         {
@@ -106,36 +134,50 @@ namespace DesignPatterns.CompositeTask
         static void Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
-            Console.WriteLine("Власна мова розмітки LightHTML (Патерн Компонувальник)\n");
+            Console.WriteLine("Демонстрація патерну Спостерігач у LightHTML:\n");
 
-            var ul = new LightElementNode("ul", DisplayType.Block, ClosingType.Normal);
-            ul.AddClass("my-list");
-            ul.AddClass("styled");
+            var button = new LightElementNode("button", DisplayType.Inline, ClosingType.Normal);
+            button.AddClass("btn-primary");
+            button.Add(new LightTextNode("Натисни мене"));
 
-            for (int i = 1; i <= 3; i++)
+            var image = new LightElementNode("img", DisplayType.Inline, ClosingType.SelfClosing);
+            image.AddClass("profile-pic");
+
+            button.AddEventListener("click", (sender, ev) =>
             {
-                var li = new LightElementNode("li", DisplayType.Block, ClosingType.Normal);
-                li.AddClass("list-item");
+                Console.WriteLine(" -> Спостерігач 1 (Аналітика): Зафіксовано клік по кнопці.");
+            });
 
-                var text = new LightTextNode($"Елемент списку {i}");
-                li.Add(text);
+            button.AddEventListener("click", (sender, ev) =>
+            {
+                Console.WriteLine(" -> Спостерігач 2 (UI): Анімація натискання кнопки відтворена.");
+            });
 
-                ul.Add(li);
-            }
+            button.AddEventListener("mouseover", (sender, ev) =>
+            {
+                Console.WriteLine(" -> Спостерігач: Курсор миші наведено на кнопку. Показуємо тултип.");
+            });
 
-            var liImg = new LightElementNode("li", DisplayType.Block, ClosingType.Normal);
-            var img = new LightElementNode("img", DisplayType.Inline, ClosingType.SelfClosing);
-            img.AddClass("icon");
-            liImg.Add(img);
-            ul.Add(liImg);
+            image.AddEventListener("error", (sender, ev) =>
+            {
+                Console.WriteLine(" -> Спостерігач: Помилка завантаження картинки. Завантажуємо зображення-заглушку.");
+            });
 
-            Console.WriteLine("OuterHTML списку (весь елемент):");
-            Console.WriteLine(ul.OuterHTML);
+            Console.WriteLine("HTML кнопки:");
+            Console.WriteLine(button.OuterHTML);
 
-            Console.WriteLine("InnerHTML списку (лише вміст всередині <ul>):");
-            Console.WriteLine(ul.InnerHTML);
+            Console.WriteLine("HTML картинки:");
+            Console.WriteLine(image.OuterHTML);
 
-            Console.WriteLine($"\nКількість дочірніх елементів у списку: {ul.ChildrenCount}");
+            Console.WriteLine("\nСимуляція дій користувача:");
+
+            button.TriggerEvent("mouseover");
+            Console.WriteLine();
+
+            button.TriggerEvent("click");
+            Console.WriteLine();
+
+            image.TriggerEvent("error");
 
             Console.ReadLine();
         }
